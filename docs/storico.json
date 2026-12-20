@@ -43,5 +43,20 @@
         "prezzo_spedizione": 0.0
       }
     ]
+  },
+  "404750523529": {
+    "modello_canonico": "HP EliteDesk 800 G5 Mini",
+    "titolo_inserzione": "HP EliteDesk 800 G5 Mini PC 35W 256/512GB NVMe SSD i5 i7 i9 16/32/64GB RAM WLAN",
+    "url_fonte": "https://www.ebay.de/itm/404750523529",
+    "minimo_storico": 243.0,
+    "ultima_rilevazione": "2026-12-20",
+    "snapshots": [
+      {
+        "data": "2026-12-20",
+        "prezzo_totale": 243.0,
+        "prezzo_oggetto": 221.0,
+        "prezzo_spedizione": 22.0
+      }
+    ]
   }
 }
