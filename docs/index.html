@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruscotto Anti-Spennamento Mini PC eBay</title>
+<style>
+:root{
+  --bg:#070b16; --bg2:#0d1424; --card:#111a2e; --card2:#16213a; --line:#1e2b45;
+  --txt:#e8eefc; --muted:#93a2bd; --acc:#38bdf8; --blue:#2563eb; --green:#34d399;
+  --amber:#fbbf24; --red:#f87171; --orange:#fb923c; --violet:#a78bfa; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 15% -10%,#12224a 0,var(--bg) 55%) no-repeat,var(--bg);
+  color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;padding-bottom:56px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font-size:22px;margin:0;letter-spacing:-.3px}
+h2{font-size:17px;margin:0 0 12px}
+h3{font-size:14px;margin:0 0 6px;color:var(--acc);text-transform:uppercase;letter-spacing:.6px}
+a{color:var(--acc)}
+.top{padding:18px 0 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(37,99,235,.12),transparent)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{font-size:30px}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.meta-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px;font-size:12px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.pill b{color:var(--txt)}
+.tabs{display:flex;gap:8px;overflow-x:auto}
+.tab{appearance:none;border:1px solid var(--line);border-bottom:none;background:var(--card);color:var(--muted);
+  padding:11px 16px;border-radius:12px 12px 0 0;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab.active{background:var(--card2);color:var(--txt);box-shadow:inset 0 3px 0 var(--acc)}
+main{padding-top:20px}
+.panel{display:none;animation:fade .18s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.card.flat{background:var(--card2)}
+.avviso{background:#3b2a05;border:1px solid var(--amber);color:#fde68a;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13.5px}
+.avviso code{background:#000a;padding:2px 6px;border-radius:6px;color:#fff}
+.hidden{display:none!important}
+details summary{cursor:pointer;font-weight:700;color:var(--acc);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";}
+details[open] summary::before{content:"▾ ";}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+input[type=number],input[type=text],select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);
+  border-radius:10px;padding:9px 10px;font-size:14px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.check{flex-direction:row;align-items:center;gap:8px;color:var(--txt);font-size:13px}
+.check input{width:16px;height:16px;accent-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:7px 12px;
+  font-size:12.5px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center}
+.chip.on{background:rgba(56,189,248,.15);border-color:var(--acc);color:var(--txt)}
+.chip .cnt{font-size:11px;background:#0007;border-radius:999px;padding:1px 6px;color:var(--txt)}
+.filter-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px;align-items:end}
+.budget-row{margin-top:12px}
+.risultati-info{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  color:var(--muted);font-size:13px;margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.offer.affarone{border-color:var(--orange);box-shadow:0 0 0 1px rgba(251,146,60,.35) inset}
+.offer .badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.4px;
+  border-radius:999px;padding:3px 9px;text-transform:uppercase}
+.b-mod{background:#312e81;color:#c7d2fe}
+.b-it{background:#065f46;color:#a7f3d0}.b-de{background:#1e3a8a;color:#bfdbfe}.b-ue{background:#3f3f46;color:#e4e4e7}
+.b-buy{background:#1d4ed8;color:#dbeafe}.b-asta{background:#78350f;color:#fde68a}
+.b-aff{background:#c2410c;color:#fff}
+.b-new{background:#047857;color:#d1fae5}.b-down{background:#b91c1c;color:#fee2e2}
+.b-up{background:#475569;color:#e2e8f0}
+.offer .title{font-size:15.5px;font-weight:700;line-height:1.35}
+.offer .specs{color:var(--muted);font-size:13px}
+.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price-big{font-size:23px;font-weight:800}
+.price-sub{font-size:12px;color:var(--muted)}
+.reale{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;gap:10px}
+.reale b{font-size:16px}
+.allarmi{background:#3b2a05;border:1px solid #92400e;color:#fde68a;border-radius:10px;padding:8px 10px;font-size:12.5px}
+.quote{font-size:12px;color:var(--muted);font-style:italic;border-left:2px solid var(--line);padding-left:10px}
+.offer .actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:700;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;background:var(--card2);color:var(--txt)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{border-color:var(--line)}
+.btn.small{padding:6px 10px;font-size:12px}
+.btn.on{background:rgba(52,211,153,.18);border-color:var(--green);color:var(--green)}
+.empty{color:var(--muted);text-align:center;padding:34px 10px;border:1px dashed var(--line);border-radius:var(--radius)}
+.table-scroll{overflow-x:auto}
+table.tech{width:100%;border-collapse:collapse;font-size:13px;min-width:940px}
+table.tech th,table.tech td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:top}
+table.tech th{color:var(--acc);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;background:var(--bg2)}
+table.tech td:first-child{font-weight:700}
+.confronto{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.conf-col{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.conf-col.best{border-color:var(--green);box-shadow:0 0 0 1px rgba(52,211,153,.35) inset}
+.conf-col .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.conf-col .row span:first-child{color:var(--muted)}
+.conf-title{font-weight:700;font-size:13.5px;line-height:1.3}
+.checklist{display:flex;flex-direction:column;gap:9px}
+.check-item{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;font-size:13.5px;cursor:pointer}
+.check-item input{width:18px;height:18px;margin-top:1px;accent-color:var(--green)}
+.check-item.done{border-color:var(--green);background:rgba(52,211,153,.08)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.calc-total{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;
+  display:flex;justify-content:space-between;align-items:center;font-size:14px;flex-wrap:wrap;gap:8px}
+.calc-total b{font-size:24px;color:var(--green)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:26px 16px}
+.tiny{font-size:12px;color:var(--muted)}
+@media(max-width:640px){h1{font-size:18px}.cards{grid-template-columns:1fr}.offer{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo">🖥️</span>
+      <div>
+        <h1>Cruscotto Anti-Spennamento Mini PC eBay</h1>
+        <p class="sub">5 modelli · Intel Core i5 8ª/9ª/10ª gen · almeno 16 GB RAM · iGPU UHD 630 · solo UE 🇮🇹 🇩🇪 (zero dogana)</p>
+      </div>
+    </div>
+    <div class="meta-bar" id="metaBar">
+      <span class="pill">Caricamento dati…</span>
+    </div>
+  </div>
+  <nav class="tabs wrap" role="tablist">
+    <button class="tab active" data-tab="offerte" role="tab">1 · Offerte eBay &amp; Costo Reale</button>
+    <button class="tab" data-tab="modelli" role="tab">2 · Confronto 5 Modelli &amp; Home Lab</button>
+    <button class="tab" data-tab="checklist" role="tab">3 · Checklist Anti-Fregatura &amp; Upgrade</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div id="avvisoFile" class="avviso hidden">
+    ⚠️ <b>Stai aprendo la dashboard con <code>file://</code></b>: il browser blocca la lettura di <code>offerte.json</code>.
+    Avvia un server locale nella cartella del progetto con:
+    <code>python -m http.server 8000 --directory docs</code> e poi apri
+    <code>http://localhost:8000</code>. In produzione (GitHub Pages) funziona senza alcuna configurazione.
+  </div>
+
+  <!-- ============ SCHEDA 1 ============ -->
+  <section id="tab-offerte" class="panel active">
+    <details class="card">
+      <summary>⚙️ Parametri personali (salvati nel browser, mai inviati da nessuna parte)</summary>
+      <div class="grid-2">
+        <label>Costo stimato alimentatore se mancante (€)
+          <input type="number" id="prefAlim" min="0" max="120" step="1" value="22">
+        </label>
+        <label>Costo SSD extra se manca SSD (€) — 0 se hai già un 2.5" SATA (es. Crucial BX500)
+          <input type="number" id="prefSsd" min="0" max="300" step="1" value="0">
+        </label>
+      </div>
+      <h3 style="margin-top:16px">Soglie personalizzabili "Affarone" (prezzo totale oggetto + spedizione)</h3>
+      <div class="grid-2" id="soglieGrid"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost small" id="resetPrefs">↺ Ripristina valori di default</button>
+        <span class="tiny" style="align-self:center">Le soglie di default sono quelle del motore giornaliero.</span>
+      </div>
+    </details>
+
+    <div class="card">
+      <div class="chips" id="chipsModelli"></div>
+      <div class="filter-row">
+        <label>Tipo vendita
+          <select id="fTipo">
+            <option value="tutti">Tutti</option>
+            <option value="compralo_subito">Compralo Subito</option>
+            <option value="asta">Asta</option>
+          </select>
+        </label>
+        <label>Paese di spedizione
+          <select id="fPaese">
+            <option value="tutti">Tutti (UE)</option>
+            <option value="IT">Solo IT 🇮🇹</option>
+            <option value="DE">Solo DE 🇩🇪</option>
+          </select>
+        </label>
+        <label>Ordina per
+          <select id="fOrdina">
+            <option value="costo_reale">Costo Reale Totale</option>
+            <option value="prezzo_ebay">Prezzo eBay (totale)</option>
+            <option value="novita">Novità (ribassi e nuove)</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="fAlim"> Solo con alimentatore incluso</label>
+        <label class="check"><input type="checkbox" id="fAffari"> Solo Affaroni o Ribassi</label>
+      </div>
+      <div class="budget-row">
+        <label>Budget massimo — prezzo totale eBay: <b id="budgetVal" style="color:var(--txt)">350 €</b>
+          <input type="range" id="fBudget" min="80" max="350" step="5" value="350">
+        </label>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost small" id="resetFiltri">↺ Azzera filtri</button>
+        <button class="btn ghost small" id="ricaricaPagina">⟳ Ricarica pagina</button>
+      </div>
+    </div>
+
+    <div class="risultati-info" id="risultatiInfo"></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <!-- ============ SCHEDA 2 ============ -->
+  <section id="tab-modelli" class="panel">
+    <div class="card">
+      <h2>📋 Scheda tecnica dei 5 modelli ammessi</h2>
+      <p class="tiny" style="margin-top:-6px">Tutti con GPU integrata Intel UHD 630 (QuickSync: transcodifica H.264/HEVC ottima per Jellyfin). Prezzi indicativi per configurazione i5 + 16 GB.</p>
+      <div class="table-scroll">
+        <table class="tech">
+          <thead>
+            <tr>
+              <th>Modello</th>
+              <th>CPU (generazione)</th>
+              <th>GPU / QuickSync</th>
+              <th>Slot PCIe interno (2.5GbE)</th>
+              <th>M.2 NVMe + Bay 2.5" SATA</th>
+              <th>Fascia prezzo equo</th>
+              <th>Pro / Contro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lenovo ThinkCentre M720q Tiny</td>
+              <td>8ª/9ª gen — i5-8500T, i5-9500T (35W)</td>
+              <td>UHD 630 · QuickSync ✅</td>
+              <td>Sì — riser PCIe dedicato (NIC 2.5GbE o GPU low-profile)</td>
+              <td>1× M.2 2280 + 1× 2.5" (caddy/cavo spesso a parte)</td>
+              <td>145–200 €</td>
+              <td><b>Pro:</b> il più equilibrato per Proxmox/ESXi, riser reperibile, consumi bassi.<br><b>Contro:</b> alimentatore 65W esterno spesso non incluso, caddy SATA da acquistare.</td>
+            </tr>
+            <tr>
+              <td>HP EliteDesk 800 G5 Mini</td>
+              <td>9ª gen — i5-9500T (35W)</td>
+              <td>UHD 630 · QuickSync ✅</td>
+              <td>Sì — slot Flex IO con riser (spesso occupato dal bay 2.5"); alternativa: M.2 2230 → 2.5GbE</td>
+              <td>1× M.2 2280 + 1× 2.5" SATA</td>
+              <td>160–220 €</td>
+              <td><b>Pro:</b> 2× DisplayPort + USB-C, vPro/AMT, buona reperibilità.<br><b>Contro:</b> riser PCIe raro, alimentatore 90W esterno, Wi-Fi/antenna spesso assenti.</td>
+            </tr>
+            <tr>
+              <td>Dell OptiPlex 5070 Micro</td>
+              <td>9ª gen — i5-9500T (35W)</td>
+              <td>UHD 630 · QuickSync ✅</td>
+              <td>No — nessuno slot PCIe interno (2.5GbE solo via adattatore M.2 2230)</td>
+              <td>1× M.2 2280 + 1× 2.5" SATA (con caddy, occupa lo slot)</td>
+              <td>150–200 €</td>
+              <td><b>Pro:</b> molto robusto, BIOS aggiornati, mercato ampio.<br><b>Contro:</b> zero slot PCIe, alimentatore 65W/90W esterno, USB frontali limitate.</td>
+            </tr>
+            <tr>
+              <td>HP ProDesk 600 G4 Mini</td>
+              <td>8ª gen — i5-8500T (35W)</td>
+              <td>UHD 630 · QuickSync ✅</td>
+              <td>Sì — slot Flex IO con riser (come 800 G5)</td>
+              <td>1× M.2 2280 + 1× 2.5" SATA</td>
+              <td>110–170 €</td>
+              <td><b>Pro:</b> il più economico, silenzioso, consumi bassi.<br><b>Contro:</b> piattaforma più vecchia, alimentatore esterno spesso assente.</td>
+            </tr>
+            <tr>
+              <td>Lenovo ThinkCentre M90q Tiny</td>
+              <td>10ª gen — i5-10500T (6 core/12 thread, 35W)</td>
+              <td>UHD 630 · QuickSync ✅ (il migliore in transcodifica)</td>
+              <td>Sì — riser PCIe dedicato</td>
+              <td>1× M.2 2280 + 1× 2.5" SATA</td>
+              <td>200–260 €</td>
+              <td><b>Pro:</b> 6c/12t, più longevo, ideale per VM + Jellyfin.<br><b>Contro:</b> prezzo più alto, meno esemplari usati, alimentatore 90W.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚖️ Confrontatore rapido (fino a 3 inserzioni)</h2>
+      <p class="tiny" style="margin-top:-6px">Aggiungi le inserzioni con il pulsante «＋ Confronta» nella scheda 1: la selezione resta salvata in <code>localStorage</code>. La più conveniente (costo reale più basso) viene evidenziata in verde.</p>
+      <div id="confronto" class="confronto"></div>
+      <button class="btn ghost small" id="svuotaConfronto" style="margin-top:12px">🗑 Svuota confronto</button>
+    </div>
+  </section>
+
+  <!-- ============ SCHEDA 3 ============ -->
+  <section id="tab-checklist" class="panel">
+    <div class="card">
+      <h2>🛡️ Checklist anti-fregatura eBay (8 punti)</h2>
+      <p class="tiny" style="margin-top:-6px">Spunta ogni voce <b>prima</b> di cliccare «Compra». Lo stato resta salvato in questo browser.</p>
+      <div class="checklist" id="checklist"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn ghost small" id="resetChecklist">↺ Azzera checklist</button>
+        <span class="tiny" id="checklistProgress"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧮 Calcolatore budget finale Home Lab</h2>
+      <p class="tiny" style="margin-top:-6px">Inserisci i valori: il totale viene salvato in <code>localStorage</code>. Valori tipici: alimentatore 65W/90W ~22 €, scheda 2.5GbE PCIe ~25 €, riser Lenovo ~15 €.</p>
+      <div class="calc-grid">
+        <label>Prezzo PC (oggetto)<input type="number" id="cPrezzo" min="0" step="1" value="0"></label>
+        <label>Spedizione<input type="number" id="cSpedizione" min="0" step="1" value="0"></label>
+        <label>Alimentatore (65W/90W)<input type="number" id="cAlim" min="0" step="1" value="22"></label>
+        <label>Scheda 2.5GbE PCIe<input type="number" id="cNic" min="0" step="1" value="25"></label>
+        <label>Riser Lenovo (se serve)<input type="number" id="cRiser" min="0" step="1" value="15"></label>
+        <label>SSD / RAM extra<input type="number" id="cSsd" min="0" step="1" value="0"></label>
+      </div>
+      <div class="calc-total">
+        <span>Totale Home Lab pronto all'uso</span>
+        <b id="cTotale">0,00 €</b>
+      </div>
+      <button class="btn ghost small" id="resetCalc" style="margin-top:12px">↺ Azzera calcolatore</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Cruscotto Anti-Spennamento Mini PC eBay · dashboard statica (zero chiamate API all'apertura) · dati aggiornati dal workflow GitHub Actions ogni giorno alle 08:00 (ora italiana).
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODELLI = [
+    "Lenovo ThinkCentre M720q Tiny",
+    "HP EliteDesk 800 G5 Mini",
+    "Dell OptiPlex 5070 Micro",
+    "HP ProDesk 600 G4 Mini",
+    "Lenovo ThinkCentre M90q Tiny"
+  ];
+  var SOGLIE_DEFAULT = {
+    "HP ProDesk 600 G4 Mini": 140,
+    "Dell OptiPlex 5070 Micro": 160,
+    "HP EliteDesk 800 G5 Mini": 170,
+    "Lenovo ThinkCentre M720q Tiny": 175,
+    "Lenovo ThinkCentre M90q Tiny": 230
+  };
+  var CHECKLIST_VOCI = [
+    "BIOS sbloccato / nessuna password e nessun Computrace o Absolute attivo",
+    "Alimentatore originale 65W (o 90W) incluso nella confezione",
+    "Caddy e cavo SATA 2.5\" presenti se vuoi aggiungere un SSD extra",
+    "CPU verificata: esattamente Intel Core i5 serie T 35W (i5-8xxxT / 9xxxT / 10xxxT) con UHD 630",
+    "Spedizione dall'Unione Europea (IT/DE): nessuna dogana, nessun dazio",
+    "Feedback venditore > 98% e possibilità di reso 14-30 giorni",
+    "Antenna Wi-Fi presente se ti serve la connettività wireless",
+    "Foto reali dell'oggetto (non foto stock) e seriale/etichetta leggibili"
+  ];
+  var K_PREFS = "minipc_prefs_v1";
+  var K_CONFRONTO = "minipc_confronto_v1";
+  var K_CHECKLIST = "minipc_checklist_v1";
+  var K_CALC = "minipc_calc_v1";
+
+  var PREFS = leggi(K_PREFS, {});
+  var CONFRONTO = leggi(K_CONFRONTO, []);
+  var CHECK = leggi(K_CHECKLIST, {});
+  var CALC = leggi(K_CALC, {});
+  var DATI = { meta: {}, offerte: [] };
+  var FILTRI = {
+    modelli: {},
+    tipo: "tutti",
+    paese: "tutti",
+    ordina: "costo_reale",
+    alim: false,
+    affari: false,
+    budget: 350
+  };
+
+  if (!Array.isArray(CONFRONTO)) { CONFRONTO = []; }
+  if (typeof CHECK !== "object" || CHECK === null) { CHECK = {}; }
+  if (typeof CALC !== "object" || CALC === null) { CALC = {}; }
+  if (typeof PREFS !== "object" || PREFS === null) { PREFS = {}; }
+
+  // ------------------------------------------------------------------ utility
+  function leggi(chiave, fallback) {
+    try {
+      var grezzo = window.localStorage.getItem(chiave);
+      return grezzo === null ? fallback : JSON.parse(grezzo);
+    } catch (errore) {
+      return fallback;
+    }
+  }
+  function salva(chiave, valore) {
+    try { window.localStorage.setItem(chiave, JSON.stringify(valore)); } catch (errore) {}
+  }
+  function esc(valore) {
+    return String(valore === null || valore === undefined ? "" : valore)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function num(valore, fallback) {
+    var n = typeof valore === "number" ? valore : parseFloat(String(valore).replace(",", "."));
+    return isFinite(n) ? n : (fallback || 0);
+  }
+  function eur(valore) {
+    try {
+      return new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(num(valore, 0));
+    } catch (errore) {
+      return num(valore, 0).toFixed(2).replace(".", ",") + " \u20ac";
+    }
+  }
+  function el(id) { return document.getElementById(id); }
+  function tutti(selettore, radice) { return Array.prototype.slice.call((radice || document).querySelectorAll(selettore)); }
+
+  // -------------------------------------------------------------- preferenze
+  function prefAlim() { return num(PREFS.alim, 22); }
+  function prefSsd() { return num(PREFS.ssd, 0); }
+  function sogliaModello(modello) {
+    var personalizzate = PREFS.soglie || {};
+    if (personalizzate[modello] !== undefined && personalizzate[modello] !== null && personalizzate[modello] !== "") {
+      return num(personalizzate[modello], SOGLIE_DEFAULT[modello] || 175);
+    }
+    return SOGLIE_DEFAULT[modello] || 175;
+  }
+
+  function salvaPrefs() { salva(K_PREFS, PREFS); }
+
+  function inizializzaPreferenze() {
+    el("prefAlim").value = prefAlim();
+    el("prefSsd").value = prefSsd();
+    el("prefAlim").addEventListener("input", function () {
+      PREFS.alim = num(this.value, 0); salvaPrefs(); renderCards();
+    });
+    el("prefSsd").addEventListener("input", function () {
+      PREFS.ssd = num(this.value, 0); salvaPrefs(); renderCards();
+    });
+    var griglia = el("soglieGrid");
+    griglia.innerHTML = MODELLI.map(function (modello) {
+      return '<label>' + esc(modello) + ' (€)<input type="number" min="60" max="350" step="5" ' +
+        'data-soglia="' + esc(modello) + '" value="' + sogliaModello(modello) + '"></label>';
+    }).join("");
+    tutti("input[data-soglia]", griglia).forEach(function (input) {
+      input.addEventListener("input", function () {
+        PREFS.soglie = PREFS.soglie || {};
+        PREFS.soglie[this.getAttribute("data-soglia")] = num(this.value, 175);
+        salvaPrefs(); renderCards();
+      });
+    });
+    el("resetPrefs").addEventListener("click", function () {
+      PREFS = {};
+      salvaPrefs();
+      el("prefAlim").value = 22;
+      el("prefSsd").value = 0;
+      tutti("input[data-soglia]", griglia).forEach(function (input) {
+        input.value = SOGLIE_DEFAULT[input.getAttribute("data-soglia")] || 175;
+      });
+      renderCards();
+    });
+  }
+
+  // ------------------------------------------------------- modello offerta
+  function chiaveDi(offerta) {
+    if (offerta.chiave_univoca) { return String(offerta.chiave_univoca); }
+    var url = String(offerta.url_fonte || "");
+    var trovato = url.match(/\/itm\/(\d+)/);
+    if (trovato) { return trovato[1]; }
+    return url.split("#")[0].split("?")[0].replace(/\/+$/, "");
+  }
+  function storageMancante(offerta) {
+    var s = offerta.storage;
+    if (s === null || s === undefined) { return true; }
+    var testo = String(s).trim().toLowerCase();
+    if (!testo) { return true; }
+    return /senza|ohne|kein|no ssd|nessun|assente|n\/a|none/.test(testo);
+  }
+  function alimentatoreAssente(offerta) { return offerta.alimentatore_incluso === false; }
+  function prezzoTotale(offerta) {
+    return num(offerta.prezzo_totale, num(offerta.prezzo_oggetto, 0) + num(offerta.prezzo_spedizione, 0));
+  }
+  function costoReale(offerta) {
+    var totale = prezzoTotale(offerta);
+    if (alimentatoreAssente(offerta)) { totale += prefAlim(); }
+    if (storageMancante(offerta)) { totale += prefSsd(); }
+    return Math.round(totale * 100) / 100;
+  }
+  function eAffarone(offerta) {
+    return prezzoTotale(offerta) <= sogliaModello(offerta.modello_canonico);
+  }
+  function eRibasso(offerta) { return offerta.stato_storico === "prezzo_sceso"; }
+  function pesoNovita(offerta) {
+    if (eRibasso(offerta)) { return 0; }
+    if (offerta.stato_storico === "nuova") { return 1; }
+    return 2;
+  }
+  function paeseDi(offerta) {
+    return String(offerta.paese_spedizione || "").toUpperCase() || "UE";
+  }
+
+  // ------------------------------------------------------------ caricamento
+  function mostraAvvisoFile() { el("avvisoFile").classList.remove("hidden"); }
+
+  function caricaDati() {
+    if (window.location.protocol === "file:") { mostraAvvisoFile(); }
+    fetch("./offerte.json", { cache: "no-store" })
+      .then(function (risposta) {
+        if (!risposta.ok) { throw new Error("HTTP " + risposta.status); }
+        return risposta.json();
+      })
+      .then(function (dati) {
+        var offerte = [];
+        if (Array.isArray(dati)) { offerte = dati; }
+        else if (dati && Array.isArray(dati.offerte)) { offerte = dati.offerte; }
+        DATI = { meta: (dati && dati.meta) || {}, offerte: offerte };
+        renderTutto();
+      })
+      .catch(function (errore) {
+        mostraAvvisoFile();
+        el("cards").innerHTML = '<div class="empty">Impossibile caricare <b>offerte.json</b> (' + esc(errore.message) +
+          ').<br>Avvia <code>python -m http.server 8000 --directory docs</code> e apri <code>http://localhost:8000</code>.</div>';
+        el("metaBar").innerHTML = '<span class="pill">Dati non disponibili</span>';
+      });
+  }
+
+  function renderMeta() {
+    var m = DATI.meta || {};
+    var offerte = DATI.offerte;
+    var it = 0, de = 0, aff = 0, nuove = 0, ribassi = 0;
+    offerte.forEach(function (o) {
+      var paese = paeseDi(o);
+      if (paese === "IT") { it++; } else if (paese === "DE") { de++; }
+      if (eAffarone(o)) { aff++; }
+      if (o.stato_storico === "nuova") { nuove++; }
+      if (eRibasso(o)) { ribassi++; }
+    });
+    var quando = m.generato_il_it || (m.generato_il ? String(m.generato_il).replace("T", " ").slice(0, 16) : "mai");
+    el("metaBar").innerHTML = [
+      '<span class="pill">Ultimo aggiornamento: <b>' + esc(quando) + '</b></span>',
+      '<span class="pill">Offerte valide: <b>' + offerte.length + '</b></span>',
+      '<span class="pill">IT: <b>' + it + '</b></span>',
+      '<span class="pill">DE: <b>' + de + '</b></span>',
+      '<span class="pill">Affaroni: <b>' + aff + '</b></span>',
+      '<span class="pill">NUOVE: <b>' + nuove + '</b></span>',
+      '<span class="pill">RIBASSI: <b>' + ribassi + '</b></span>'
+    ].join("");
+  }
+
+  function nessunModelloSelezionato() {
+    return Object.keys(FILTRI.modelli).filter(function (m) { return FILTRI.modelli[m]; }).length === 0;
+  }
+
+  function renderChips() {
+    var conteggi = {};
+    DATI.offerte.forEach(function (o) {
+      conteggi[o.modello_canonico] = (conteggi[o.modello_canonico] || 0) + 1;
+    });
+    var html = MODELLI.map(function (modello) {
+      return '<button type="button" class="chip' + (FILTRI.modelli[modello] ? " on" : "") + '" data-modello="' + esc(modello) + '">' +
+        esc(modello) + '<span class="cnt">' + (conteggi[modello] || 0) + '</span></button>';
+    }).join("");
+    html += '<button type="button" class="chip' + (nessunModelloSelezionato() ? " on" : "") + '" data-modello="__tutti__">Tutti i 5 modelli</button>';
+    el("chipsModelli").innerHTML = html;
+  }
+
+  function inizializzaFiltri() {
+    el("chipsModelli").addEventListener("click", function (evento) {
+      var nodo = evento.target;
+      var bottone = nodo.closest ? nodo.closest("[data-modello]") : null;
+      if (!bottone) { return; }
+      var modello = bottone.getAttribute("data-modello");
+      if (modello === "__tutti__") {
+        FILTRI.modelli = {};
+      } else {
+        FILTRI.modelli[modello] = !FILTRI.modelli[modello];
+      }
+      renderChips();
+      renderCards();
+    });
+    el("fTipo").addEventListener("change", function () { FILTRI.tipo = this.value; renderCards(); });
+    el("fPaese").addEventListener("change", function () { FILTRI.paese = this.value; renderCards(); });
+    el("fOrdina").addEventListener("change", function () { FILTRI.ordina = this.value; renderCards(); });
+    el("fAlim").addEventListener("change", function () { FILTRI.alim = this.checked; renderCards(); });
+    el("fAffari").addEventListener("change", function () { FILTRI.affari = this.checked; renderCards(); });
+    el("fBudget").addEventListener("input", function () {
+      FILTRI.budget = num(this.value, 350);
+      el("budgetVal").textContent = Math.round(FILTRI.budget) + " \u20ac";
+      renderCards();
+    });
+    el("resetFiltri").addEventListener("click", function () {
+      FILTRI.modelli = {};
+      FILTRI.tipo = "tutti";
+      FILTRI.paese = "tutti";
+      FILTRI.ordina = "costo_reale";
+      FILTRI.alim = false;
+      FILTRI.affari = false;
+      FILTRI.budget = 350;
+      el("fTipo").value = "tutti";
+      el("fPaese").value = "tutti";
+      el("fOrdina").value = "costo_reale";
+      el("fAlim").checked = false;
+      el("fAffari").checked = false;
+      el("fBudget").value = 350;
+      el("budgetVal").textContent = "350 \u20ac";
+      renderChips();
+      renderCards();
+    });
+    el("ricaricaPagina").addEventListener("click", function () { window.location.reload(); });
+  }
+
+  // ------------------------------------------------------------- schede 1
+  function offerteFiltrate() {
+    var lista = DATI.offerte.filter(function (o) {
+      if (!nessunModelloSelezionato() && !FILTRI.modelli[o.modello_canonico]) { return false; }
+      if (FILTRI.tipo !== "tutti" && o.tipo_vendita !== FILTRI.tipo) { return false; }
+      if (FILTRI.paese !== "tutti" && paeseDi(o) !== FILTRI.paese) { return false; }
+      if (FILTRI.alim && o.alimentatore_incluso !== true) { return false; }
+      if (FILTRI.affari && !(eAffarone(o) || eRibasso(o))) { return false; }
+      if (prezzoTotale(o) > FILTRI.budget) { return false; }
+      return true;
+    });
+    lista.sort(function (a, b) {
+      if (FILTRI.ordina === "prezzo_ebay") { return prezzoTotale(a) - prezzoTotale(b); }
+      if (FILTRI.ordina === "novita") {
+        var diff = pesoNovita(a) - pesoNovita(b);
+        if (diff !== 0) { return diff; }
+        return prezzoTotale(a) - prezzoTotale(b);
+      }
+      var diffReale = costoReale(a) - costoReale(b);
+      if (diffReale !== 0) { return diffReale; }
+      return prezzoTotale(a) - prezzoTotale(b);
+    });
+    return lista;
+  }
+
+  function badgeHtml(testo, classe) {
+    return '<span class="badge ' + classe + '">' + esc(testo) + '</span>';
+  }
+
+  function cardHtml(o) {
+    var chiave = chiaveDi(o);
+    var paese = paeseDi(o);
+    var classePaese = paese === "IT" ? "b-it" : (paese === "DE" ? "b-de" : "b-ue");
+    var badge = [badgeHtml(o.modello_canonico, "b-mod"), badgeHtml(paese, classePaese)];
+    badge.push(o.tipo_vendita === "asta" ? badgeHtml("Asta", "b-asta") : badgeHtml("Compralo Subito", "b-buy"));
+    if (eAffarone(o)) { badge.push(badgeHtml("Affarone", "b-aff")); }
+    if (o.stato_storico === "nuova") { badge.push(badgeHtml("Nuova", "b-new")); }
+    if (eRibasso(o)) { badge.push(badgeHtml("Ribasso " + eur(Math.abs(num(o.delta_prezzo, 0))), "b-down")); }
+    if (o.stato_storico === "prezzo_salito") { badge.push(badgeHtml("Prezzo salito", "b-up")); }
+
+    var avvisi = [];
+    if (alimentatoreAssente(o)) { avvisi.push("Senza alimentatore (+" + eur(prefAlim()) + " stimati)"); }
+    if (storageMancante(o)) { avvisi.push(o.storage ? "Storage: " + o.storage : "Senza SSD"); }
+    if (o.allarme_vincoli) { avvisi.push(o.allarme_vincoli); }
+    var allarmiHtml = avvisi.length
+      ? '<div class="allarmi">\u26a0\ufe0f ' + esc(avvisi.join(" \u00b7 ")) + '</div>'
+      : "";
+    var inConfronto = CONFRONTO.indexOf(chiave) !== -1;
+
+    return '<article class="offer' + (eAffarone(o) ? " affarone" : "") + '">' +
+      '<div class="badges">' + badge.join("") + '</div>' +
+      '<div class="title">' + esc(o.titolo_inserzione || "Inserzione eBay") + '</div>' +
+      '<div class="specs">' + esc(o.cpu || "CPU non indicata") + ' \u00b7 ' + num(o.ram_gb, 0) + ' GB RAM \u00b7 ' +
+        esc(o.storage || "storage non indicato") + '</div>' +
+      '<div class="specs">Condizione: ' + esc(o.condizione || "n/d") +
+        (o.venditore_professionale === true ? " \u00b7 Venditore professionale" : "") + '</div>' +
+      '<div class="price-row"><span class="price-big">' + eur(prezzoTotale(o)) + '</span>' +
+        '<span class="price-sub">oggetto ' + eur(o.prezzo_oggetto) + ' + spedizione ' + eur(o.prezzo_spedizione) + '</span></div>' +
+      '<div class="reale"><span>Costo reale Home Lab</span><b>' + eur(costoReale(o)) + '</b></div>' +
+      allarmiHtml +
+      (o.citazione_verifica ? '<div class="quote">\u201c' + esc(o.citazione_verifica) + '\u201d</div>' : "") +
+      '<div class="actions">' +
+        '<a class="btn primary" href="' + esc(o.url_fonte || "#") + '" target="_blank" rel="noopener noreferrer">Apri su eBay \u2192</a>' +
+        '<button type="button" class="btn ghost small' + (inConfronto ? " on" : "") + '" data-confronta="' + esc(chiave) + '">' +
+          (inConfronto ? "\u2713 In confronto" : "\uff0b Confronta") + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderCards() {
+    var lista = offerteFiltrate();
+    var contenitore = el("cards");
+    if (!DATI.offerte.length) {
+      contenitore.innerHTML = '<div class="empty">Nessuna offerta pubblicata per ora: il motore gira ogni mattina alle 08:00 (ora italiana). Torna domani!</div>';
+      el("risultatiInfo").innerHTML = "";
+      return;
+    }
+    if (!lista.length) {
+      contenitore.innerHTML = '<div class="empty">Nessuna offerta con questi filtri: prova ad alzare il budget o a togliere qualche filtro.</div>';
+    } else {
+      contenitore.innerHTML = lista.map(cardHtml).join("");
+    }
+    var selectOrdina = el("fOrdina");
+    var etichettaOrdina = selectOrdina.options[selectOrdina.selectedIndex] ? selectOrdina.options[selectOrdina.selectedIndex].text : "";
+    el("risultatiInfo").innerHTML =
+      '<span>Mostrate <b style="color:var(--txt)">' + lista.length + '</b> di ' + DATI.offerte.length + ' offerte valide</span>' +
+      '<span>Budget ' + eur(FILTRI.budget) + ' \u00b7 Ordina: ' + esc(etichettaOrdina) + '</span>';
+  }
+
+  function toggleConfronto(chiave) {
+    var indice = CONFRONTO.indexOf(chiave);
+    if (indice !== -1) {
+      CONFRONTO.splice(indice, 1);
+    } else {
+      if (CONFRONTO.length >= 3) { CONFRONTO.shift(); }
+      CONFRONTO.push(chiave);
+    }
+    salva(K_CONFRONTO, CONFRONTO);
+    renderCards();
+    renderConfronto();
+  }
+
+  function inizializzaCards() {
+    el("cards").addEventListener("click", function (evento) {
+      var nodo = evento.target;
+      var bottone = nodo.closest ? nodo.closest("[data-confronta]") : null;
+      if (!bottone) { return; }
+      toggleConfronto(bottone.getAttribute("data-confronta"));
+    });
+  }
+
+  // ------------------------------------------------------------- schede 2
+  function offertaPerChiave(chiave) {
+    for (var i = 0; i < DATI.offerte.length; i++) {
+      if (chiaveDi(DATI.offerte[i]) === String(chiave)) { return DATI.offerte[i]; }
+    }
+    return null;
+  }
+
+  function renderConfronto() {
+    var contenitore = el("confronto");
+    var scelte = CONFRONTO.map(offertaPerChiave).filter(function (o) { return !!o; });
+    CONFRONTO = scelte.map(chiaveDi);
+    salva(K_CONFRONTO, CONFRONTO);
+    if (!scelte.length) {
+      contenitore.innerHTML = '<div class="empty" style="grid-column:1/-1">Nessuna inserzione selezionata. Vai nella scheda 1 e premi «\uff0b Confronta» su massimo 3 offerte.</div>';
+      return;
+    }
+    var miglior = Math.min.apply(null, scelte.map(costoReale));
+    contenitore.innerHTML = scelte.map(function (o) {
+      var righe = [
+        ["Prezzo totale eBay", eur(prezzoTotale(o))],
+        ["Costo reale Home Lab", eur(costoReale(o))],
+        ["CPU", o.cpu || "n/d"],
+        ["RAM", num(o.ram_gb, 0) + " GB"],
+        ["Storage", o.storage || "assente"],
+        ["Alimentatore", o.alimentatore_incluso === true ? "incluso" : (o.alimentatore_incluso === false ? "ASSENTE" : "non indicato")],
+        ["Condizione", o.condizione || "n/d"],
+        ["Paese", paeseDi(o)],
+        ["Vendita", o.tipo_vendita === "asta" ? "Asta" : "Compralo Subito"],
+        ["Minimo storico", o.minimo_storico ? eur(o.minimo_storico) : "n/d"]
+      ];
+      var migliore = costoReale(o) === miglior;
+      return '<div class="conf-col' + (migliore ? " best" : "") + '">' +
+        '<div class="conf-title">' + esc(o.modello_canonico) + '</div>' +
+        '<div class="tiny">' + esc(o.titolo_inserzione || "") + '</div>' +
+        righe.map(function (riga) {
+          return '<div class="row"><span>' + esc(riga[0]) + '</span><b>' + esc(riga[1]) + '</b></div>';
+        }).join("") +
+        (migliore ? '<div style="color:var(--green);font-weight:700;font-size:12.5px">\u2705 Pi\u00f9 conveniente</div>' : "") +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">' +
+          '<a class="btn primary small" href="' + esc(o.url_fonte || "#") + '" target="_blank" rel="noopener noreferrer">Apri su eBay \u2192</a>' +
+          '<button type="button" class="btn ghost small" data-usa-calc="' + esc(chiaveDi(o)) + '">Usa nel calcolatore</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // ------------------------------------------------------------- scheda 3
+  function renderChecklist() {
+    var contenitore = el("checklist");
+    contenitore.innerHTML = CHECKLIST_VOCI.map(function (voce, indice) {
+      var fatto = !!CHECK[String(indice)];
+      return '<label class="check-item' + (fatto ? " done" : "") + '">' +
+        '<input type="checkbox" data-check="' + indice + '"' + (fatto ? " checked" : "") + '>' +
+        '<span>' + esc(voce) + '</span></label>';
+    }).join("");
+    var fatti = CHECKLIST_VOCI.filter(function (_, indice) { return !!CHECK[String(indice)]; }).length;
+    el("checklistProgress").textContent = fatti + "/" + CHECKLIST_VOCI.length + " punti verificati" +
+      (fatti === CHECKLIST_VOCI.length ? " \u2014 puoi comprare con tranquillit\u00e0 \u2705" : "");
+  }
+
+  function inizializzaChecklist() {
+    el("checklist").addEventListener("change", function (evento) {
+      var nodo = evento.target;
+      if (!nodo || !nodo.getAttribute) { return; }
+      var indice = nodo.getAttribute("data-check");
+      if (indice === null) { return; }
+      CHECK[indice] = !!nodo.checked;
+      salva(K_CHECKLIST, CHECK);
+      renderChecklist();
+    });
+    el("resetChecklist").addEventListener("click", function () {
+      CHECK = {};
+      salva(K_CHECKLIST, CHECK);
+      renderChecklist();
+    });
+    renderChecklist();
+  }
+
+  var CALC_CAMPI = ["prezzo", "spedizione", "alim", "nic", "riser", "ssd"];
+  var CALC_DEFAULT = { prezzo: 0, spedizione: 0, alim: 22, nic: 25, riser: 15, ssd: 0 };
+  var CALC_ID = { prezzo: "cPrezzo", spedizione: "cSpedizione", alim: "cAlim", nic: "cNic", riser: "cRiser", ssd: "cSsd" };
+
+  function aggiornaCalc() {
+    var totale = 0;
+    CALC_CAMPI.forEach(function (campo) { totale += num(CALC[campo], 0); });
+    el("cTotale").textContent = eur(totale);
+  }
+
+  function inizializzaCalc() {
+    CALC_CAMPI.forEach(function (campo) {
+      var input = el(CALC_ID[campo]);
+      var valore = (CALC[campo] === undefined || CALC[campo] === null) ? CALC_DEFAULT[campo] : CALC[campo];
+      CALC[campo] = num(valore, 0);
+      input.value = CALC[campo];
+      input.addEventListener("input", function () {
+        CALC[campo] = num(this.value, 0);
+        salva(K_CALC, CALC);
+        aggiornaCalc();
+      });
+    });
+    salva(K_CALC, CALC);
+    el("resetCalc").addEventListener("click", function () {
+      CALC = {};
+      CALC_CAMPI.forEach(function (campo) {
+        CALC[campo] = CALC_DEFAULT[campo];
+        el(CALC_ID[campo]).value = CALC_DEFAULT[campo];
+      });
+      salva(K_CALC, CALC);
+      aggiornaCalc();
+    });
+    aggiornaCalc();
+  }
+
+  // ------------------------------------------------------------------ schede
+  function attivaScheda(nome) {
+    tutti(".tab").forEach(function (bottone) {
+      bottone.classList.toggle("active", bottone.getAttribute("data-tab") === nome);
+    });
+    tutti(".panel").forEach(function (pannello) {
+      pannello.classList.toggle("active", pannello.id === "tab-" + nome);
+    });
+  }
+
+  function inizializzaTabs() {
+    tutti(".tab").forEach(function (bottone) {
+      bottone.addEventListener("click", function () { attivaScheda(bottone.getAttribute("data-tab")); });
+    });
+  }
+
+  function renderTutto() {
+    renderMeta();
+    renderChips();
+    renderCards();
+    renderConfronto();
+  }
+
+  function avvia() {
+    inizializzaTabs();
+    inizializzaPreferenze();
+    inizializzaFiltri();
+    inizializzaCards();
+    inizializzaChecklist();
+    inizializzaCalc();
+
+    el("confronto").addEventListener("click", function (evento) {
+      var nodo = evento.target;
+      var bottone = nodo.closest ? nodo.closest("[data-usa-calc]") : null;
+      if (!bottone) { return; }
+      var offerta = offertaPerChiave(bottone.getAttribute("data-usa-calc"));
+      if (!offerta) { return; }
+      CALC.prezzo = num(offerta.prezzo_oggetto, 0);
+      CALC.spedizione = num(offerta.prezzo_spedizione, 0);
+      CALC.alim = alimentatoreAssente(offerta) ? prefAlim() : 0;
+      salva(K_CALC, CALC);
+      el("cPrezzo").value = CALC.prezzo;
+      el("cSpedizione").value = CALC.spedizione;
+      el("cAlim").value = CALC.alim;
+      aggiornaCalc();
+      attivaScheda("checklist");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    el("svuotaConfronto").addEventListener("click", function () {
+      CONFRONTO = [];
+      salva(K_CONFRONTO, CONFRONTO);
+      renderCards();
+      renderConfronto();
+    });
+
+    caricaDati();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", avvia);
+  } else {
+    avvia();
+  }
+})();
+</script>
+</body>
+</html>

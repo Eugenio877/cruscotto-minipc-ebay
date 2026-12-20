@@ -1,0 +1,71 @@
+name: Aggiorna Mini PC eBay
+
+on:
+  schedule:
+    # Due cron giornalieri (UTC). Lo step di controllo esegue solo alle 08:00 ora italiana,
+    # gestendo automaticamente ora solare (CET = UTC+1) e ora legale (CEST = UTC+2).
+    - cron: "0 6 * * *"
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-minipc-ebay
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Controllo ora italiana (esegui solo alle 08:00 Europe/Rome)
+        id: orario
+        run: |
+          ORA=$(TZ=Europe/Rome date +%H)
+          echo "Ora italiana rilevata: $ORA"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$ORA" != "08" ]; then
+            echo "Fuori finestra (ora italiana $ORA, attesa 08): salto l'esecuzione."
+            echo "salta=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Esecuzione autorizzata (evento: ${{ github.event_name }}, ora italiana: $ORA)."
+            echo "salta=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.orario.outputs.salta != 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        if: steps.orario.outputs.salta != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Installa dipendenze
+        if: steps.orario.outputs.salta != 'true'
+        run: pip install -r requirements.txt
+
+      - name: Esegui motore aggiorna_minipc.py
+        if: steps.orario.outputs.salta != 'true'
+        run: python aggiorna_minipc.py
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_DESTINATARIO: ${{ secrets.EMAIL_DESTINATARIO }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+
+      - name: Commit e push dei JSON aggiornati
+        if: steps.orario.outputs.salta != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/offerte.json docs/storico.json
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica a docs/offerte.json o docs/storico.json."
+          else
+            git commit -m "chore: aggiornamento offerte Mini PC eBay $(TZ=Europe/Rome date +%F)"
+            git push
+          fi

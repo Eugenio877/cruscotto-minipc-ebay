@@ -1,0 +1,1 @@
+Usa SEMPRE `replace_in_file` con modifiche chirurgiche e mirate sulle sole righe interessate. NON usare MAI `write_to_file` per riscrivere file già esistenti. Usa `write_to_file` solo per file nuovi.
