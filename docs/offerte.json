@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generato_il": "2026-12-20T19:34:08+01:00",
-    "generato_il_it": "20/12/2026 19:34",
+    "generato_il": "2026-12-20T19:43:54+01:00",
+    "generato_il_it": "20/12/2026 19:43",
     "giorno": "2026-12-20",
-    "totale": 2,
-    "nuove": 2,
+    "totale": 3,
+    "nuove": 3,
     "ribassi": 0,
     "affaroni": 0,
     "per_modello": {
-      "Lenovo ThinkCentre M720q Tiny": 2,
+      "Lenovo ThinkCentre M720q Tiny": 3,
       "HP EliteDesk 800 G5 Mini": 0,
       "Dell OptiPlex 5070 Micro": 0,
       "HP ProDesk 600 G4 Mini": 0,
@@ -16,7 +16,7 @@
     },
     "per_paese": {
       "IT": 1,
-      "DE": 1,
+      "DE": 2,
       "ALTRO": 0
     },
     "soglie_affarone": {
@@ -83,7 +83,7 @@
       "funzionante": true,
       "venditore_professionale": true,
       "allarme_vincoli": null,
-      "citazione_verifica": "Mini PC Computer Desktop Lenovo i5-8500T Ram 16Gb SSD 512Gb W11 (Ricondizionato) ... EUR 289,99",
+      "citazione_verifica": "EUR 289,99 ... MPN : M720Q-I5-8500T-16-512 ... Processore : Intel Core i5-8500T ... Memoria RAM : 16 GB",
       "url_fonte": "https://www.ebay.it/itm/197742450905",
       "prezzo_totale": 289.99,
       "chiave_univoca": "197742450905",
@@ -92,6 +92,35 @@
       "stato_storico": "nuova",
       "delta_prezzo": null,
       "minimo_storico": 289.99,
+      "prima_rilevazione": "2026-12-20"
+    },
+    {
+      "modello_canonico": "Lenovo ThinkCentre M720q Tiny",
+      "titolo_inserzione": "Used Lenovo ThinkCentre M720q Tiny Mini / Tiny / Nano i5, 16 GB, 256 GB SSD, UHD",
+      "cpu": "Intel Core i5 (integrata Intel UHD; M720q Tiny = 8a/9a gen, generazione non indicata esplicitamente)",
+      "ram_gb": 16,
+      "storage": "256 GB SSD",
+      "prezzo_oggetto": 331.99,
+      "prezzo_spedizione": 0.0,
+      "tipo_vendita": "compralo_subito",
+      "condizione": "Usato",
+      "alimentatore_incluso": null,
+      "caddy_sata_presente": null,
+      "paese_spedizione": "DE",
+      "extra_ue": false,
+      "inserzione_attiva": true,
+      "funzionante": true,
+      "venditore_professionale": true,
+      "allarme_vincoli": "B-Ware verificata; accessori (alimentatore) potenzialmente mancanti; generazione CPU non indicata nel testo",
+      "citazione_verifica": "Used Lenovo ThinkCentre M720q Tiny Mini / Tiny / Nano i5, 16 GB, 256 GB SSD, UHD ... EUR 331,99 (inkl. MwSt.)",
+      "url_fonte": "https://www.ebay.de/itm/206412484197",
+      "prezzo_totale": 331.99,
+      "chiave_univoca": "206412484197",
+      "soglia_affarone": 175.0,
+      "affarone": false,
+      "stato_storico": "nuova",
+      "delta_prezzo": null,
+      "minimo_storico": 331.99,
       "prima_rilevazione": "2026-12-20"
     }
   ]

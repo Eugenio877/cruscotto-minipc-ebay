@@ -28,5 +28,20 @@
         "prezzo_spedizione": 14.0
       }
     ]
+  },
+  "206412484197": {
+    "modello_canonico": "Lenovo ThinkCentre M720q Tiny",
+    "titolo_inserzione": "Used Lenovo ThinkCentre M720q Tiny Mini / Tiny / Nano i5, 16 GB, 256 GB SSD, UHD",
+    "url_fonte": "https://www.ebay.de/itm/206412484197",
+    "minimo_storico": 331.99,
+    "ultima_rilevazione": "2026-12-20",
+    "snapshots": [
+      {
+        "data": "2026-12-20",
+        "prezzo_totale": 331.99,
+        "prezzo_oggetto": 331.99,
+        "prezzo_spedizione": 0.0
+      }
+    ]
   }
 }
