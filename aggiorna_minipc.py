@@ -460,7 +460,7 @@ _SCHEMA_OFFERTA = """{
     {
       "modello_canonico": "uno esatto tra i 5 modelli ammessi",
       "titolo_inserzione": "string",
-      "cpu": "string (es. Intel Core i5-8500T)",
+      "cpu": "string (modello esatto con generazione, es. Intel Core i5-8500T)",
       "ram_gb": 16,
       "storage": "string o null (es. 256 GB NVMe, Senza SSD)",
       "prezzo_oggetto": 0,
@@ -490,6 +490,7 @@ FORMA FATTORE LENOVO (OBBLIGATORIA - TINY): i due modelli Lenovo ammessi esiston
 
 ## 2. REQUISITI HARDWARE TASSATIVI
 - CPU: Intel Core i5 di 8a, 9a o 10a generazione (`i5-8xxxT`, `i5-9xxxT`, `i5-10xxxT`, tutti con iGPU Intel UHD 630). Scarta i3, i7, Celeron, Pentium, AMD Ryzen e qualsiasi i5 di 6a o 7a generazione (i5-6500T, i5-6600T, i5-7500T, i5-7600T...).
+- GENERAZIONE ESPLICITA OBBLIGATORIA: nel campo `cpu` riporta il MODELLO ESATTO con la generazione (es. "Intel Core i5-8500T", "Intel Core i5-9500T", "Intel Core i5-10500T") oppure la dicitura esplicita di generazione ("8th gen", "9ª generazione", "10th generation"). Se l'inserzione dice solo "Intel Core i5" senza modello né generazione, SCARTA l'inserzione: non è verificabile che sia almeno l'8a generazione.
 - RAM: almeno 16 GB (16 GB, 24 GB, 32 GB, 48 GB...). Scarta 8 GB, 4 GB, "senza RAM", "ohne RAM", barebone.
 - Se CPU o RAM non sono deducibili con certezza dal testo dell'inserzione, SCARTA.
 
@@ -631,7 +632,12 @@ def _contiene_token_vietato(testo: str) -> Optional[str]:
 
 
 def _cpu_conforme(cpu: Any) -> Tuple[bool, str]:
-    """Verifica che la CPU sia un Intel Core i5 di 8a/9a/10a generazione."""
+    """
+    Verifica che la CPU sia un Intel Core i5 di 8a/9a/10a generazione, con
+    generazione ESPLICITA: modello i5-8xxx / i5-9xxx / i5-10xxx (anche con spazio)
+    oppure dicitura "8th gen" / "9ª generazione" / "10th generation".
+    Un generico "Intel Core i5" senza generazione viene scartato (non verificabile).
+    """
     testo = str(cpu or "").strip().lower()
     if not testo:
         return False, "cpu mancante"
@@ -640,12 +646,33 @@ def _cpu_conforme(cpu: Any) -> Tuple[bool, str]:
     for token in CPU_TOKEN_VIETATI:
         if token in testo:
             return False, f"token cpu vietato '{token}'"
+
+    # 1) Modello esplicito: i5-8500T, i5 9500T, i5-10500T, i5-8500 ...
     generazione = re.search(r"i5[\s\-_]?(\d{4,5})", testo)
     if generazione:
         cifre = generazione.group(1)
-        if not (cifre.startswith("10") or cifre[0] in ("8", "9")):
-            return False, f"generazione i5 non ammessa: {cifre}"
-    return True, ""
+        if cifre.startswith("10") or cifre[0] in ("8", "9"):
+            return True, ""
+        return False, f"generazione i5 non ammessa: {cifre}"
+
+    # 2) Generazione dichiarata a parole (8th gen / 9ª generazione / gen 10 / 10th)
+    ok_a_parole = re.search(
+        r"(?<![0-9])(?:8|9|10)\s*(?:th|st|nd|rd|ª|°)?\s*(?:gen(?:erazione|eration)?)\b"
+        r"|gen(?:erazione|eration)?\s*(?:8|9|10)\b"
+        r"|(?<![0-9])(?:8|9|10)\s*(?:th|ª|°)\b",
+        testo,
+    )
+    if ok_a_parole:
+        return True, ""
+    vecchia_a_parole = re.search(
+        r"(?<![0-9])(?:[1-7])\s*(?:th|st|nd|rd|ª|°)?\s*(?:gen(?:erazione|eration)?)\b"
+        r"|gen(?:erazione|eration)?\s*(?:[1-7])\b"
+        r"|(?<![0-9])(?:[1-7])\s*(?:th|ª|°)\b",
+        testo,
+    )
+    if vecchia_a_parole:
+        return False, "generazione i5 inferiore all'ottava"
+    return False, "generazione CPU non dichiarata (serve i5 di 8a/9a/10a gen)"
 
 
 def _normalizza_condizione(valore: Any) -> str:

@@ -46,7 +46,7 @@ docs/index.html  (dashboard statica su GitHub Pages, un solo fetch di offerte.js
 
 - `url_fonte` deve esistere davvero nei documenti restituiti da Tavily (anti-allucinazione).
 - `modello_canonico` deve essere uno dei 5 esatti.
-- CPU: deve contenere `i5` e non contenere `i3`, `i7`, `celeron`, `pentium`, `ryzen`, `amd`, `i5-6`, `i5-7`, `i5 6`, `i5 7`; la generazione deve essere 8xx0 / 9xx0 / 10xx0.
+- CPU: deve contenere `i5` e non contenere `i3`, `i7`, `celeron`, `pentium`, `ryzen`, `amd`, `i5-6`, `i5-7`, `i5 6`, `i5 7`; la generazione deve essere **esplicita e almeno l'8ª** (`i5-8xxx`, `i5-9xxx`, `i5-10xxx` oppure «8th gen» / «9ª generazione» / «10th generation»). Un generico «Intel Core i5» senza generazione viene scartato (`cpu_non_conforme`).
 - RAM ≥ 16 GB.
 - Inserzione attiva e funzionante; nessun token guasto/ricambio/barebone nel titolo o nella citazione di verifica.
 - **Lenovo solo in formato Tiny**: per `Lenovo ThinkCentre M720q Tiny` e `Lenovo ThinkCentre M90q Tiny` titolo o citazione devono contenere la parola `Tiny` oppure il codice esatto (`M720q` / `M90q`); vengono scartate le varianti non Tiny (`M720s`, `M720t`, `M90s`, `M90t`, `M710q`, `M715q`, `M910q`, `M920q`, `M920x`, …) con motivo `lenovo_non_tiny`.

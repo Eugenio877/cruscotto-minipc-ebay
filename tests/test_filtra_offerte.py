@@ -69,6 +69,32 @@ class TestFiltraOfferte(unittest.TestCase):
         self.assertEqual(valide, [])
         self.assertIn("cpu_non_conforme", motivi(scarti))
 
+    def test_cpu_senza_generazione_scartata(self):
+        casi = [
+            "Intel Core i5",
+            "Intel Core i5 (generazione non indicata esplicitamente)",
+            "Intel Core i5 16GB 256GB",
+        ]
+        for cpu in casi:
+            valide, scarti = motore.filtra_offerte([offerta(cpu=cpu)], url_ammessi=[URL_BASE])
+            self.assertEqual(valide, [], cpu)
+            self.assertIn("cpu_non_conforme", motivi(scarti))
+
+    def test_cpu_generazione_esplicita_accettata(self):
+        casi = [
+            "Intel Core i5-8500T",
+            "Intel Core i5 9500T",
+            "Intel Core i5-10500T",
+            "Intel Core i5 8th Gen",
+            "Intel Core i5, 9\u00aa generazione",
+            "Intel Core i5 10th generation",
+            "Intel Core i5 gen 8",
+        ]
+        for cpu in casi:
+            valide, scarti = motore.filtra_offerte([offerta(cpu=cpu)], url_ammessi=[URL_BASE])
+            self.assertEqual(len(valide), 1, f"{cpu} -> {motivi(scarti)}")
+            self.assertEqual(scarti, [], cpu)
+
     def test_scarta_ram_8gb(self):
         valide, scarti = motore.filtra_offerte(
             [offerta(ram_gb=8)], url_ammessi=[URL_BASE]
