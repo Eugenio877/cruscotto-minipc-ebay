@@ -123,6 +123,65 @@ class TestFiltraOfferte(unittest.TestCase):
         self.assertEqual(valide, [])
         self.assertIn("modello_non_ammesso", motivi(scarti))
 
+    def test_lenovo_deve_essere_tiny(self):
+        # M720q con "Tiny" nel titolo -> accettato (gia' coperto dal test base)
+        valide, _ = motore.filtra_offerte([offerta()], url_ammessi=[URL_BASE])
+        self.assertEqual(len(valide), 1)
+
+        # Lenovo senza "Tiny" e senza codice modello -> scartato
+        senza_tiny = offerta(
+            titolo_inserzione="Lenovo ThinkCentre i5-8500T 16GB 256GB mini desktop",
+            citazione_verifica="Lenovo ThinkCentre i5-8500T 16GB 256GB 150 EUR",
+        )
+        valide, scarti = motore.filtra_offerte([senza_tiny], url_ammessi=[URL_BASE])
+        self.assertEqual(valide, [])
+        self.assertIn("lenovo_non_tiny", motivi(scarti))
+
+        # Variante M720s (stessa famiglia ma non Tiny) -> scartata
+        variante_sff = offerta(
+            titolo_inserzione="Lenovo ThinkCentre M720s i5-8500T 16GB 256GB",
+            citazione_verifica="Lenovo ThinkCentre M720s i5-8500T 16GB 150 EUR",
+        )
+        valide, scarti = motore.filtra_offerte([variante_sff], url_ammessi=[URL_BASE])
+        self.assertEqual(valide, [])
+        self.assertIn("lenovo_non_tiny", motivi(scarti))
+
+        # Titolo con "Tiny" ma anche una variante non Tiny -> scartato
+        misto = offerta(
+            titolo_inserzione="Lenovo ThinkCentre M720q Tiny (simile a M720s) i5-8500T 16GB",
+        )
+        valide, scarti = motore.filtra_offerte([misto], url_ammessi=[URL_BASE])
+        self.assertEqual(valide, [])
+        self.assertIn("lenovo_non_tiny", motivi(scarti))
+
+    def test_lenovo_m90q_tiny_accettato(self):
+        m90q = offerta(
+            modello_canonico="Lenovo ThinkCentre M90q Tiny",
+            titolo_inserzione="Lenovo ThinkCentre M90q Tiny i5-10500T 16GB 512GB NVMe",
+            cpu="Intel Core i5-10500T",
+            prezzo_oggetto=220,
+            prezzo_spedizione=0,
+            citazione_verifica="Lenovo ThinkCentre M90q Tiny i5-10500T 16GB 512GB 220 EUR",
+        )
+        valide, scarti = motore.filtra_offerte([m90q], url_ammessi=[URL_BASE])
+        self.assertEqual(scarti, [])
+        self.assertEqual(len(valide), 1)
+        self.assertTrue(valide[0]["affarone"])  # 220 <= 230 (soglia M90q)
+
+    def test_non_lenovo_non_richiede_tiny(self):
+        dell = offerta(
+            modello_canonico="Dell OptiPlex 5070 Micro",
+            titolo_inserzione="Dell OptiPlex 5070 Micro i5-9500T 16GB 256GB",
+            cpu="Intel Core i5-9500T",
+            prezzo_oggetto=155,
+            prezzo_spedizione=0,
+            citazione_verifica="Dell OptiPlex 5070 Micro i5-9500T 16GB 155 EUR",
+        )
+        valide, scarti = motore.filtra_offerte([dell], url_ammessi=[URL_BASE])
+        self.assertEqual(scarti, [])
+        self.assertEqual(len(valide), 1)
+        self.assertTrue(valide[0]["affarone"])  # 155 <= 160 (soglia OptiPlex 5070)
+
     def test_dedup_per_id_inserzione(self):
         doppione = offerta(
             prezzo_oggetto=170,

@@ -113,6 +113,19 @@ CPU_TOKEN_VIETATI: List[str] = [
     "i3", "i7", "celeron", "pentium", "ryzen", "amd", "i5-6", "i5-7", "i5 6", "i5 7",
 ]
 
+# I due Lenovo ammessi esistono SOLO in formato Tiny: il testo deve provarlo
+# (parola "Tiny" oppure il codice modello esatto) e non deve citare varianti SFF/Tower.
+LENOVO_TINY_CODICI: Dict[str, str] = {
+    "Lenovo ThinkCentre M720q Tiny": "m720q",
+    "Lenovo ThinkCentre M90q Tiny": "m90q",
+}
+
+LENOVO_VARIANTI_NON_TINY: List[str] = [
+    "m720s", "m720t", "m720x", "m710q", "m710s", "m710t", "m715q", "m700", "m900",
+    "m910q", "m910s", "m910t", "m910x", "m920q", "m920s", "m920t", "m920x",
+    "m90s", "m90t", "m70q", "m75q", "m625q", "m600",
+]
+
 PAESI_EXTRA_UE: set = {"UK", "GB", "US", "USA", "CN", "CH"}
 
 PAESI_UE: set = {
@@ -473,6 +486,7 @@ PROMPT_SISTEMA = """Sei un analista SEVERISSIMO di inserzioni eBay. Estrai dati 
 ## 1. MODELLI AMMESSI (5 esatti, normalizzati ESATTAMENTE così, carattere per carattere)
 §MODELLI§
 Scarta QUALSIASI altro modello o variante (es. Lenovo M710q, M700, M910q, M715q, ThinkCentre Neo, HP EliteDesk 800 G4/G6, ProDesk 600 G3, ProDesk 400, Dell OptiPlex 5060, 3060, 3070, 7060, Precision, versioni SFF / Tower / MT / Mini Tower / Desktop). Non inventare mai il modello: se il testo non nomina chiaramente uno dei 5 modelli, scarta l'inserzione.
+FORMA FATTORE LENOVO (OBBLIGATORIA - TINY): i due modelli Lenovo ammessi esistono solo nella versione TINY. Il testo dell'inserzione deve riportare la parola "Tiny" oppure il codice modello esatto ("M720q" per il M720q Tiny, "M90q" per il M90q Tiny). Scarta M720s, M720t, M90s, M90t, M710q, M715q, M910q, M910x, M920q, M920x, M700, M900, M70q, M75q e qualsiasi versione SFF / Tower / MT / Desktop. Se un Lenovo non riporta né "Tiny" né il codice esatto, SCARTA l'inserzione (modello_canonico = null).
 
 ## 2. REQUISITI HARDWARE TASSATIVI
 - CPU: Intel Core i5 di 8a, 9a o 10a generazione (`i5-8xxxT`, `i5-9xxxT`, `i5-10xxxT`, tutti con iGPU Intel UHD 630). Scarta i3, i7, Celeron, Pentium, AMD Ryzen e qualsiasi i5 di 6a o 7a generazione (i5-6500T, i5-6600T, i5-7500T, i5-7600T...).
@@ -490,7 +504,7 @@ Scarta QUALSIASI altro modello o variante (es. Lenovo M710q, M700, M910q, M715q,
 - `condizione`: normalizza in "Ricondizionato" | "Usato" | "Aperto mai usato" | "Nuovo" (mappa: Refurbished/generalüberholt/ricondizionato → Ricondizionato; Gebraucht/used → Usato; "aperto mai usato" → Aperto mai usato).
 - `venditore_professionale`: true se rivenditore/negozio/refurbisher professionale, false se privato evidente, null se incerto.
 - `allarme_vincoli`: stringa breve con i vincoli rilevanti (es. "Senza alimentatore", "Senza SSD", "Solo asta", "Tastiera/OS tedesco"), altrimenti null.
-- `citazione_verifica`: citazione LETTERALE (max 180 caratteri) dal testo fornito che provi CPU i5, RAM >= 16 GB e prezzo. Se non riesci a citare questi tre dati, SCARTA l'inserzione.
+- `citazione_verifica`: citazione LETTERALE (max 180 caratteri) dal testo fornito che provi CPU i5, RAM >= 16 GB e prezzo. Per i due Lenovo deve provare anche la forma fattore TINY (parola "Tiny" o codice M720q / M90q). Se non riesci a citare questi dati, SCARTA l'inserzione.
 - `url_fonte`: ESATTAMENTE l'URL del documento fornito (copiato dall'elenco documenti). Non inventare URL e non modificare l'URL.
 - `storage`: stringa (es. "256 GB NVMe", "512 GB NVMe + 1 TB SATA") oppure "Senza SSD" / null se assente.
 
@@ -656,6 +670,27 @@ def _testo_allarme(valore: Any) -> Optional[str]:
     return testo[:160]
 
 
+def _form_factor_lenovo_ok(modello: str, testo: str) -> Tuple[bool, str]:
+    """
+    Per i Lenovo ammessi (M720q Tiny / M90q Tiny) verifica che l'inserzione sia
+    davvero il formato TINY: nel testo deve comparire la parola "Tiny" oppure il
+    codice modello esatto, e non devono comparire varianti SFF/Tower/altri codici.
+    Per i modelli non Lenovo ritorna sempre (True, "").
+    """
+    codice = LENOVO_TINY_CODICI.get(modello)
+    if not codice:
+        return True, ""
+    basso = (testo or "").lower()
+    for variante in LENOVO_VARIANTI_NON_TINY:
+        if re.search(rf"(?<![a-z0-9]){re.escape(variante)}(?![a-z0-9])", basso):
+            return False, f"variante Lenovo non Tiny: {variante}"
+    ha_tiny = bool(re.search(r"(?<![a-z0-9])tiny(?![a-z0-9])", basso))
+    ha_codice = bool(re.search(rf"(?<![a-z0-9]){re.escape(codice)}(?![a-z0-9])", basso))
+    if ha_tiny or ha_codice:
+        return True, ""
+    return False, "Lenovo senza conferma Tiny / codice modello"
+
+
 def filtra_offerte(
     offerte: List[Dict[str, Any]],
     url_ammessi: Optional[Iterable[str]] = None,
@@ -728,6 +763,10 @@ def filtra_offerte(
         token = _contiene_token_vietato(testo_controllo)
         if token:
             scarta(voce, "token_vietato", token)
+            continue
+        lenovo_ok, motivo_lenovo = _form_factor_lenovo_ok(modello, testo_controllo)
+        if not lenovo_ok:
+            scarta(voce, "lenovo_non_tiny", motivo_lenovo)
             continue
         paese = str(voce.get("paese_spedizione") or "").strip().upper()
         if _to_bool_soft(voce.get("extra_ue"), False) is True or paese in PAESI_EXTRA_UE:
